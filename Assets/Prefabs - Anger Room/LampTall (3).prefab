@@ -140,6 +140,7 @@ GameObject:
   - component: {fileID: -3711950484931255929}
   - component: {fileID: -2127957770550949703}
   - component: {fileID: 2638478659788955971}
+  - component: {fileID: 5207149265507278502}
   m_Layer: 0
   m_Name: LampTall (3)
   m_TagString: Untagged
@@ -360,6 +361,32 @@ BoxCollider:
   serializedVersion: 3
   m_Size: {x: 1, y: 0, z: 1}
   m_Center: {x: 0, y: 0, z: 0}
+--- !u!114 &5207149265507278502
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5820675784241033965}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: caaa216d24f80384c9342e188fda10bd, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::YueDestructibles.YueDestructible
+  shatterBounceMultiplier: 3
+  maximumImpulse: 1.5
+  impulseDamageMultiplier: 30
+  accumulateDamage: 0
+  health: 100
+  isDisappearing: 1
+  disappearingTime: 5
+  destructionClips: []
+  impulseVolumeFactor: 0.5
+  audioSourceTemplate: {fileID: 0}
+  debrisRoot: {fileID: 0}
+  onObjectDestruct:
+    m_PersistentCalls:
+      m_Calls: []
 --- !u!1 &8198700586067203761
 GameObject:
   m_ObjectHideFlags: 0

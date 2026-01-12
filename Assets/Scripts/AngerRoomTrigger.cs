@@ -40,7 +40,7 @@ public class AngerRoomTrigger : MonoBehaviour
                 messageText.text = angerMessage;
                 messageText.gameObject.SetActive(true);
                 // Auto-hide after 7 seconds
-                Invoke(nameof(HideText), 5.0f);
+                Invoke(nameof(HideText), 7.0f);
             }
 
             // 2. Close Door
