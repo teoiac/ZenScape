@@ -7,12 +7,40 @@ public class SimplePortal : MonoBehaviour
     
     private float lastTime;
 
+    public string targetSpawnName;
+
     void Start()
     {
         if (destination == null)
         {
-            GameObject destObj = GameObject.Find("SpawnPoint_Mountain");
-            if (destObj != null) destination = destObj.transform;
+            // 1. Try manual override name
+            if (!string.IsNullOrEmpty(targetSpawnName))
+            {
+                GameObject obj = GameObject.Find(targetSpawnName);
+                if (obj != null) destination = obj.transform;
+            }
+
+            // 2. Auto-discovery based on Portal Name
+            if (destination == null)
+            {
+                string lowerName = name.ToLower();
+                if (lowerName.Contains("main"))
+                {
+                    GameObject obj = GameObject.Find("SpawnPoint_Main") ?? GameObject.Find("MainSpawn");
+                    if (obj != null) destination = obj.transform;
+                }
+                else if (lowerName.Contains("mountain") || lowerName.Contains("island"))
+                {
+                    GameObject obj = GameObject.Find("SpawnPoint_Mountain");
+                    if (obj != null) destination = obj.transform;
+                }
+            }
+
+            // 3. Fallback/Warning
+            if (destination == null)
+            {
+                Debug.LogWarning($"SimplePortal '{name}' has no destination! Please assign one in Inspector or name a SpawnPoint correctly.");
+            }
         }
     }
 
