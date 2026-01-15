@@ -13,10 +13,10 @@ public class BoatRideManager : MonoBehaviour
     void Start()
     {
         if (xrOrigin == null)
-            xrOrigin = FindObjectOfType<XROrigin>();
+            xrOrigin = FindFirstObjectByType<XROrigin>();
 
         if (boatController == null)
-            boatController = FindObjectOfType<BoatController>();
+            boatController = FindFirstObjectByType<BoatController>();
     }
 
     public void BoardBoat()

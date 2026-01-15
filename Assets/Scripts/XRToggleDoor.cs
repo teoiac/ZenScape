@@ -36,6 +36,25 @@ public class XRToggleDoor : MonoBehaviour
         interactable = GetComponent<XRSimpleInteractable>();
     }
 
+    public bool openOnTrigger = true;
+
+    private void OnTriggerEnter(Collider other)
+    {
+        if (openOnTrigger && (other.CompareTag("Player") || other.GetComponentInChildren<Camera>()))
+        {
+            if (!isOpen) ToggleDoor();
+        }
+    }
+
+    private void OnTriggerExit(Collider other)
+    {
+        if (openOnTrigger && (other.CompareTag("Player") || other.GetComponentInChildren<Camera>()))
+        {
+            if (isOpen) ToggleDoor();
+        }
+    }
+
+
     void OnEnable()
     {
         if (interactable != null)
